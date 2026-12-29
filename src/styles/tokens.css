@@ -1,37 +1,38 @@
+/* Colours are light-dark(light, dark) and resolve through color-scheme, see global.css */
 :root {
 	/* Surfaces */
-	--bg: #0d1014;
-	--bg-elev: #11161b;
-	--bg-code: #0a0d10;
-	--bg-hatch: #141a20;
+	--bg: light-dark(#f7f8fa, #0d1014);
+	--bg-elev: light-dark(#eceff3, #11161b);
+	--bg-code: light-dark(#f0f2f5, #0a0d10);
+	--bg-hatch: light-dark(#e4e8ec, #141a20);
 
 	/* Borders */
-	--line: #1e242b;
-	--line-strong: #26303a;
-	--rule: #3a434c;
-	--select: #252c63;
+	--line: light-dark(#dde2e7, #1e242b);
+	--line-strong: light-dark(#c0c8d0, #26303a);
+	--rule: light-dark(#a5aeb7, #3a434c);
+	--select: light-dark(#cdd2ff, #252c63);
 
 	/* Text, from highest to lowest contrast */
-	--fg: #edefea;
-	--fg-default: #d6d9d2;
-	--fg-prose: #c3c9ce;
-	--fg-soft: #a7aeb4;
-	--fg-muted: #9ba3ab;
-	--fg-dim: #8a929a;
-	--fg-faint: #6e7781;
-	--fg-caption: #5c6570;
-	--fg-ghost: #4e5760;
-	--fg-gutter: #333c45;
+	--fg: light-dark(#14181d, #edefea);
+	--fg-default: light-dark(#262c33, #d6d9d2);
+	--fg-prose: light-dark(#2f363e, #c3c9ce);
+	--fg-soft: light-dark(#434b54, #a7aeb4);
+	--fg-muted: light-dark(#4a525b, #9ba3ab);
+	--fg-dim: light-dark(#515a63, #929aa2);
+	--fg-faint: light-dark(#565f69, #8b949d);
+	--fg-caption: light-dark(#5a636d, #868f98);
+	--fg-ghost: light-dark(#5d6670, #818a93);
+	--fg-gutter: light-dark(#a3acb5, #333c45);
 
 	/* Accent */
-	--accent: #7c8cff;
-	--accent-dim: #6e7be0;
-	--accent-deep: #4a57d4;
+	--accent: light-dark(#4a57d4, #7c8cff);
+	--accent-dim: light-dark(#5361d8, #6e7be0);
+	--accent-deep: light-dark(#6e7be0, #4a57d4);
 
 	/* Syntax highlighting */
 	--syn-key: var(--accent);
-	--syn-string: #9bc1e8;
-	--syn-number: #e0b15e;
+	--syn-string: light-dark(#1d5f96, #9bc1e8);
+	--syn-number: light-dark(#8a5a00, #e0b15e);
 	--syn-comment: var(--fg-ghost);
 
 	/* Typography */
@@ -41,17 +42,17 @@
 	--weight-medium: 500;
 	--weight-semibold: 600;
 
-	/* Mono type scale */
-	--text-display: 46px;
-	--text-post-title: 38px;
-	--text-blog-hero: 36px;
-	--text-section: 22px;
-	--text-card-title: 19px;
-	--text-row-title: 16px;
-	--text-code: 13px;
-	--text-nav: 12px;
-	--text-meta: 11px;
-	--text-label: 10px;
+	/* Mono type scale, in rem so it follows the reader's browser font size */
+	--text-display: 2.875rem;
+	--text-post-title: 2.375rem;
+	--text-blog-hero: 2.25rem;
+	--text-section: 1.375rem;
+	--text-card-title: 1.1875rem;
+	--text-row-title: 1.0625rem;
+	--text-code: 0.875rem;
+	--text-nav: 0.875rem;
+	--text-meta: 0.8125rem;
+	--text-label: 0.8125rem;
 	--leading-display: 1.14;
 	--leading-post-title: 1.16;
 	--leading-blog-hero: 1.18;
@@ -70,11 +71,11 @@
 	--tracking-label: 0.1em;
 
 	/* Sans type scale */
-	--text-lede: 18px;
-	--text-prose: 16.5px;
-	--text-dek: 16px;
-	--text-body: 15px;
-	--text-body-sm: 14px;
+	--text-lede: 1.125rem;
+	--text-prose: 1.125rem;
+	--text-dek: 1.0625rem;
+	--text-body: 1rem;
+	--text-body-sm: 0.9375rem;
 	--leading-lede: 1.68;
 	--leading-prose: 1.75;
 	--leading-dek: 1.65;

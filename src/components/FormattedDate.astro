@@ -13,8 +13,9 @@ const { date, locale = 'es' } = Astro.props;
 	{
 		date.toLocaleDateString(localeDefinitions[locale].dateLocale, {
 			year: 'numeric',
-			month: 'short',
+			month: 'long',
 			day: 'numeric',
+			timeZone: 'UTC',
 		})
 	}
 </time>

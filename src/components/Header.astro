@@ -7,18 +7,22 @@ const t = useTranslations(locale);
 const pathname = Astro.url.pathname;
 const isBlog = pathname.startsWith('/es/blog');
 const isPortfolio = !isBlog;
+// 'page' is reserved for the exact page; posts only belong to the blog section.
+const blogCurrent = isBlog ? (pathname.replace(/\/$/, '') === '/es/blog' ? 'page' : 'true') : undefined;
 
 const localeLinks = locales.map((targetLocale) => ({
 	locale: targetLocale,
 	href: isBlog && targetLocale === 'es' ? pathname : getPortfolioPath(targetLocale),
 	label: localeDefinitions[targetLocale].label,
+	name: localeDefinitions[targetLocale].name,
 }));
 ---
 
+<a class="skip-link" href="#contenido">{t.a11y.skipToContent}</a>
 <header class="site-header">
 	<div class="header-inner">
-		<a class="brand" href={getPortfolioPath(locale)} aria-label={t.a11y.goToPortfolio}>
-			<span aria-hidden="true">~/</span>ddbaque
+		<a class="brand" href={getPortfolioPath(locale)}>
+			<span class="prompt" aria-hidden="true">~/</span>ddbaque<span class="sr-only">, {t.a11y.goToPortfolio}</span>
 		</a>
 
 		<nav class="desktop-navigation" aria-label={t.a11y.mainNavigation}>
@@ -29,7 +33,7 @@ const localeLinks = locales.map((targetLocale) => ({
 			<a
 				href={getSpanishBlogPath()}
 				class:list={{ active: isBlog }}
-				aria-current={isBlog ? 'page' : undefined}
+				aria-current={blogCurrent}
 				hreflang="es"
 				lang={locale === 'es' ? undefined : 'es'}
 				title={locale === 'es' ? undefined : t.a11y.blogInSpanish}
@@ -50,17 +54,66 @@ const localeLinks = locales.map((targetLocale) => ({
 						<a
 							href={item.href}
 							class:list={{ active: item.locale === locale }}
-							aria-current={item.locale === locale ? 'page' : undefined}
-							hreflang={item.locale}
+							aria-current={item.locale === locale ? 'true' : undefined}
+							hreflang={localeDefinitions[item.locale].htmlLang}
 							lang={item.locale}
-							aria-label={`${t.a11y.changeLanguage} ${item.label}`}
 						>
-							{item.label}
+							{item.label}<span class="sr-only"> {item.name}</span>
 						</a>
 					</>
 				))
 			}
 		</nav>
+
+		<button class="theme-toggle" type="button" aria-label={t.a11y.darkTheme} title={t.a11y.darkTheme} hidden>
+			<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+				<g class="sun">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+				</g>
+				<path class="moon" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>
+			</svg>
+		</button>
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				const button = document.querySelector('.theme-toggle');
+				const systemDark = matchMedia('(prefers-color-scheme: dark)');
+				const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
+				const sync = () => {
+					button.setAttribute('aria-pressed', String(isDark()));
+					if (!root.dataset.theme) return;
+					for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+						meta.content = isDark() ? '#0d1014' : '#f7f8fa';
+					}
+				};
+				const toggle = () => {
+					root.dataset.theme = isDark() ? 'light' : 'dark';
+					try {
+						localStorage.setItem('theme', root.dataset.theme);
+					} catch {}
+					sync();
+				};
+				let current;
+				button.addEventListener('click', () => {
+					if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+						toggle();
+						return;
+					}
+					// The circular reveal lives in global.css.
+					root.classList.add('theme-changing');
+					const transition = (current = document.startViewTransition(toggle));
+					// Rejects when another click interrupts it.
+					transition.ready.catch(() => {});
+					transition.finished.finally(() => {
+						if (current === transition) root.classList.remove('theme-changing');
+					});
+				});
+				systemDark.addEventListener('change', sync);
+				sync();
+				button.hidden = false;
+			})();
+		</script>
 
 		<nav class="mobile-navigation" aria-label={t.a11y.mainNavigation}>
 			<a
@@ -73,7 +126,7 @@ const localeLinks = locales.map((targetLocale) => ({
 			<a
 				href={getSpanishBlogPath()}
 				class:list={{ active: isBlog }}
-				aria-current={isBlog ? 'page' : undefined}
+				aria-current={blogCurrent}
 				hreflang="es"
 				lang={locale === 'es' ? undefined : 'es'}
 				title={locale === 'es' ? undefined : t.a11y.blogInSpanish}
@@ -97,7 +150,8 @@ const localeLinks = locales.map((targetLocale) => ({
 		align-items: center;
 		width: var(--w-site);
 		max-width: 100%;
-		height: var(--h-header);
+		min-height: var(--h-header);
+		flex-wrap: wrap;
 		margin-inline: auto;
 		padding-inline: var(--pad-x);
 		border-bottom: 1px solid var(--line);
@@ -112,14 +166,18 @@ const localeLinks = locales.map((targetLocale) => ({
 	}
 
 	.brand {
+		position: relative;
 		flex: none;
 		color: var(--fg);
-		font-size: 14px;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--touch-target);
+		font-size: var(--text-code);
 		font-weight: var(--weight-semibold);
 		letter-spacing: -0.01em;
 	}
 
-	.brand span {
+	.brand .prompt {
 		color: var(--accent);
 	}
 
@@ -148,10 +206,18 @@ const localeLinks = locales.map((targetLocale) => ({
 		color: var(--fg);
 	}
 
+	nav a.active {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.45em;
+	}
+
 	.languages {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--s-14);
+		gap: var(--s-6);
 		margin-left: auto;
 		font-size: var(--text-meta);
 		font-weight: var(--weight-medium);
@@ -159,6 +225,12 @@ const localeLinks = locales.map((targetLocale) => ({
 	}
 
 	.languages a {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 24px;
+		min-height: var(--touch-target);
 		color: var(--fg-faint);
 	}
 
@@ -176,8 +248,50 @@ const localeLinks = locales.map((targetLocale) => ({
 		display: none;
 	}
 
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--touch-target);
+		height: var(--touch-target);
+		/* Aligns the icon, not its touch area, with the edge of the content. */
+		margin-right: -13px;
+		margin-left: var(--s-8);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--fg-muted);
+		cursor: pointer;
+	}
+
+	.theme-toggle svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.theme-toggle[aria-pressed='true'] .sun,
+	.theme-toggle[aria-pressed='false'] .moon {
+		display: none;
+	}
+
+	.theme-toggle[hidden] {
+		display: none;
+	}
+
+	.theme-toggle:hover {
+		color: var(--fg);
+	}
+
+	.blog-languages + .theme-toggle {
+		margin-left: auto;
+	}
+
 	.mobile-navigation {
 		display: none;
+		flex-wrap: wrap;
 		align-self: stretch;
 		gap: var(--s-18);
 		margin-left: auto;
@@ -185,9 +299,13 @@ const localeLinks = locales.map((targetLocale) => ({
 		font-weight: var(--weight-medium);
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: 720px) {
+		/* Keep the header out of the way on small screens and at high zoom. */
+		.site-header {
+			position: static;
+		}
+
 		.header-inner {
-			height: 52px;
 			padding-inline: var(--s-16);
 		}
 
@@ -195,15 +313,15 @@ const localeLinks = locales.map((targetLocale) => ({
 			display: none;
 		}
 
+		/* Second row, so it never competes with languages and theme for space. */
 		.mobile-navigation {
 			display: flex;
-			gap: var(--s-14);
+			flex-basis: 100%;
+			margin-left: 0;
 		}
 
-		.languages {
-			gap: var(--s-8);
-			margin-left: var(--s-14);
-			font-size: var(--text-label);
+		.mobile-navigation a {
+			min-height: var(--touch-target);
 		}
 
 		.languages .separator {

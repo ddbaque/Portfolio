@@ -9,9 +9,10 @@ import type { ProjectId, ProjectItem, Technology } from '../types/portfolio';
 
 interface Props {
 	items: ProjectItem[];
+	technologiesLabel: string;
 }
 
-const { items } = Astro.props;
+const { items, technologiesLabel } = Astro.props;
 const images = {
 	'take-order': takeOrderImage,
 	neby: nebyImage,
@@ -50,7 +51,7 @@ const technologyLabels = {
 						<p>{item.context}</p>
 					</header>
 					<p class="description">{item.description}</p>
-					<ul aria-label="Tecnologías utilizadas">
+					<ul role="list" aria-label={technologiesLabel}>
 						{item.tags.map((tag) => (
 							<li title={technologyLabels[tag]}>
 								<TechnologyIcon name={tag} />

@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import { getSpanishBlogPath } from '../i18n/utils';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+	headingLevel?: 'h2' | 'h3';
+}
+
+const { posts, headingLevel: Heading = 'h2' } = Astro.props;
+---
+
+<ul role="list">
+	{
+		posts.map(({ id, data }) => (
+			<li>
+				<article>
+					<Heading class="post-title">
+						<a href={getSpanishBlogPath(id)}>{data.title}</a>
+					</Heading>
+					<p class="date">
+						<FormattedDate date={data.pubDate} locale="es" />
+					</p>
+					<p>{data.description}</p>
+				</article>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	ul {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--s-38);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	article {
+		max-width: var(--measure-body);
+	}
+
+	.post-title {
+		margin: 0;
+		font-size: var(--text-section);
+		letter-spacing: var(--tracking-section);
+		line-height: var(--leading-card-title);
+	}
+
+	.post-title a {
+		color: var(--fg);
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+	}
+
+	.post-title a:hover {
+		color: var(--accent);
+	}
+
+	p {
+		margin: var(--s-10) 0 0;
+		color: var(--fg-soft);
+	}
+
+	.date {
+		color: var(--fg-faint);
+		font-family: var(--font-mono);
+		font-size: var(--text-meta);
+	}
+</style>

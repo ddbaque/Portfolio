@@ -1,33 +1,49 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseHead from '../../../components/BaseHead.astro';
 import Footer from '../../../components/Footer.astro';
-import FormattedDate from '../../../components/FormattedDate.astro';
 import Header from '../../../components/Header.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts } from '../../../data/posts';
+import { person, website } from '../../../data/site';
 import { ui } from '../../../i18n/ui';
+import { getSpanishBlogPath } from '../../../i18n/utils';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const posts = await getPosts();
+const blogUrl = new URL(getSpanishBlogPath(), Astro.site).href;
+const schema = [
+	person,
+	website,
+	{
+		'@type': 'Blog',
+		'@id': `${blogUrl}#blog`,
+		name: ui.es.blog.title,
+		description: ui.es.blog.description,
+		url: blogUrl,
+		inLanguage: 'es',
+		author: { '@id': person['@id'] },
+	},
+];
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={ui.es.blog.title} description={ui.es.blog.description} locale="es" showRss />
+		<BaseHead title={ui.es.blog.title} description={ui.es.blog.description} locale="es" showRss {schema} />
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main id="contenido" tabindex="-1">
 			<h1>Blog<span class="cursor" aria-hidden="true"></span></h1>
-			{posts.map(({ id, data }) => (
-				<article>
-					<FormattedDate date={data.pubDate} locale="es" />
-					<h2><a href={`/es/blog/${id}/`}>{data.title}</a></h2>
-					<p>{data.description}</p>
-				</article>
-			))}
-			<a href="/">← volver al inicio</a>
+			<p class="intro">
+				Escribo sobre desarrollo de software, arquitectura y cómo la IA está cambiando nuestra profesión.
+			</p>
+			<PostList {posts} />
+			<p class="links">
+				<a href="/">Volver al inicio</a>
+				<a href="/es/blog/rss.xml">Suscribirse por RSS</a>
+			</p>
 		</main>
-		<Footer statusPath="~/blog" detail={posts.length === 1 ? '1 entrada' : posts.length + ' entradas'} />
+		<Footer statusPath="~/blog" detail={posts.length === 1 ? '1 entrada' : `${posts.length} entradas`} />
 	</body>
 </html>
 
@@ -37,30 +53,43 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.getTim
 		min-height: 100vh;
 		flex-direction: column;
 	}
+
 	main {
 		flex: 1;
 		width: var(--w-site);
 		max-width: 100%;
 		padding: var(--s-72) var(--pad-x);
 	}
+
 	h1 {
-		font-size: var(--text-display);
+		font-size: clamp(2.25rem, 5vw, var(--text-display));
 		letter-spacing: var(--tracking-display);
 	}
-	article {
-		max-width: 65ch;
-		margin-block: var(--s-32);
-		border-top: 1px solid var(--line-strong);
-		padding-top: var(--s-26);
+
+	.intro {
+		max-width: var(--measure-lede);
+		margin: 0 0 var(--s-48);
 		color: var(--fg-soft);
+		font-size: var(--text-lede);
 	}
-	article :global(time), main > a {
-		font: var(--text-meta) var(--font-mono);
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-12) var(--s-32);
+		margin: var(--s-56) 0 0;
 	}
-	h2 {
-		margin-top: var(--s-12);
-		font-size: clamp(1.4rem, 4vw, 2rem);
+
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--touch-target);
+		text-decoration: underline;
 	}
-	h2 a { color: var(--fg); }
-	h2 a:is(:hover, :focus-visible) { color: var(--accent); }
+
+	@media (max-width: 720px) {
+		main {
+			padding: var(--s-48) var(--s-16);
+		}
+	}
 </style>

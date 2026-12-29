@@ -6,8 +6,11 @@ import Header from './Header.astro';
 import Hero from './Hero.astro';
 import PortfolioSection from './PortfolioSection.astro';
 import ProjectList from './ProjectList.astro';
+import PostList from './PostList.astro';
 import SkillsTerminal from './SkillsTerminal.astro';
 import { portfolioContent } from '../data/portfolio';
+import { getPosts } from '../data/posts';
+import { person, website } from '../data/site';
 import { localeDefinitions, locales, type Locale } from '../i18n/config';
 import { getPortfolioPath, useTranslations } from '../i18n/utils';
 
@@ -22,6 +25,8 @@ const alternates = locales.map((alternateLocale) => ({
 	locale: alternateLocale,
 	href: getPortfolioPath(alternateLocale),
 }));
+// Posts are only written in Spanish.
+const latestPosts = locale === 'es' ? (await getPosts()).slice(0, 3) : [];
 ---
 
 <!doctype html>
@@ -33,21 +38,30 @@ const alternates = locales.map((alternateLocale) => ({
 			{locale}
 			{alternates}
 			xDefaultHref={getPortfolioPath('es')}
+			showRss={locale === 'es'}
+			schema={[person, website]}
 		/>
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main id="contenido" tabindex="-1">
 			<Hero {locale} />
 			<PortfolioSection id="experiencia" title={t.sections.experience}>
 				<ExperienceList items={content.experience} />
 			</PortfolioSection>
 			<PortfolioSection id="proyectos" title={t.sections.projects}>
-				<ProjectList items={content.projects} />
+				<ProjectList items={content.projects} technologiesLabel={t.a11y.technologies} />
 			</PortfolioSection>
 			<PortfolioSection id="habilidades" title={t.sections.skills}>
-				<SkillsTerminal items={content.skills} />
+				<SkillsTerminal items={content.skills} label={t.a11y.skillsProfile} />
 			</PortfolioSection>
+			{
+				latestPosts.length > 0 && (
+					<PortfolioSection id="blog" title="Últimos artículos">
+						<PostList posts={latestPosts} headingLevel="h3" />
+					</PortfolioSection>
+				)
+			}
 		</main>
 		<Footer />
 	</body>

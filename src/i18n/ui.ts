@@ -26,7 +26,10 @@ interface Translations {
 		mainNavigation: string;
 		goToPortfolio: string;
 		languageSelector: string;
-		changeLanguage: string;
+		skipToContent: string;
+		darkTheme: string;
+		technologies: string;
+		skillsProfile: string;
 		blogInSpanish: string;
 	};
 	blog: {
@@ -42,7 +45,6 @@ interface Translations {
 		linkedin: string;
 	};
 	footer: {
-		statusLabel: string;
 		navigationLabel: string;
 		email: string;
 	};
@@ -71,12 +73,16 @@ export const ui: Record<Locale, Translations> = {
 			mainNavigation: 'Navegación principal',
 			goToPortfolio: 'Ir al portfolio',
 			languageSelector: 'Selector de idioma',
-			changeLanguage: 'Cambiar idioma a',
+			skipToContent: 'Saltar al contenido',
+			darkTheme: 'Tema oscuro',
+			technologies: 'Tecnologías utilizadas',
+			skillsProfile: 'Perfil técnico y tecnologías',
 			blogInSpanish: 'Blog disponible en español',
 		},
 		blog: {
-			title: 'Blog | David Baque',
-			description: 'Artículos sobre backend, arquitectura de software, Go y TypeScript.',
+			title: 'Blog de desarrollo de software e IA | David Baque',
+			description:
+				'Artículos de David Baque, ingeniero backend, sobre desarrollo de software, arquitectura, Go, TypeScript y cómo la IA está cambiando la profesión.',
 			lastUpdated: 'Actualizado el',
 		},
 		hero: {
@@ -99,7 +105,6 @@ export const ui: Record<Locale, Translations> = {
 			linkedin: 'linkedin',
 		},
 		footer: {
-			statusLabel: 'Estado del sitio: normal',
 			navigationLabel: 'Enlaces de contacto',
 			email: 'correo',
 		},
@@ -126,7 +131,10 @@ export const ui: Record<Locale, Translations> = {
 			mainNavigation: 'Main navigation',
 			goToPortfolio: 'Go to portfolio',
 			languageSelector: 'Language selector',
-			changeLanguage: 'Change language to',
+			skipToContent: 'Skip to content',
+			darkTheme: 'Dark theme',
+			technologies: 'Technologies used',
+			skillsProfile: 'Technical profile and technologies',
 			blogInSpanish: 'Blog available in Spanish',
 		},
 		blog: {
@@ -154,7 +162,6 @@ export const ui: Record<Locale, Translations> = {
 			linkedin: 'linkedin',
 		},
 		footer: {
-			statusLabel: 'Site status: normal',
 			navigationLabel: 'Contact links',
 			email: 'email',
 		},
@@ -181,7 +188,10 @@ export const ui: Record<Locale, Translations> = {
 			mainNavigation: 'Navegació principal',
 			goToPortfolio: 'Anar al portfolio',
 			languageSelector: "Selector d'idioma",
-			changeLanguage: "Canviar l'idioma a",
+			skipToContent: 'Salta al contingut',
+			darkTheme: 'Tema fosc',
+			technologies: 'Tecnologies utilitzades',
+			skillsProfile: 'Perfil tècnic i tecnologies',
 			blogInSpanish: 'Blog disponible en castellà',
 		},
 		blog: {
@@ -209,7 +219,6 @@ export const ui: Record<Locale, Translations> = {
 			linkedin: 'linkedin',
 		},
 		footer: {
-			statusLabel: 'Estat del lloc: normal',
 			navigationLabel: 'Enllaços de contacte',
 			email: 'correu',
 		},

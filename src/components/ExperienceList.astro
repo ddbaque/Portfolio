@@ -21,7 +21,7 @@ const { items } = Astro.props;
 						</span>
 						<p class="company">{item.company}</p>
 					</header>
-					<ul>
+					<ul role="list">
 						{item.bullets.map((bullet) => <li>{bullet}</li>)}
 					</ul>
 				</div>
@@ -33,7 +33,7 @@ const { items } = Astro.props;
 <style>
 	article {
 		display: grid;
-		grid-template-columns: 150px minmax(0, 1fr);
+		grid-template-columns: 10rem minmax(0, 1fr);
 		align-items: start;
 		gap: var(--s-32);
 		padding: var(--s-26) 0;
@@ -91,6 +91,7 @@ const { items } = Astro.props;
 
 	ul {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--s-8);
 		max-width: var(--measure-body);
 		margin: 0;
@@ -101,7 +102,7 @@ const { items } = Astro.props;
 	li {
 		position: relative;
 		margin: 0;
-		padding-left: var(--s-26);
+		padding-left: 1.75em;
 		color: var(--fg-muted);
 		font-size: var(--text-body);
 		line-height: var(--leading-body);
@@ -113,7 +114,7 @@ const { items } = Astro.props;
 		top: 0;
 		left: 0;
 		color: var(--accent-deep);
-		content: '—';
+		content: '—' / '';
 		font-family: var(--font-mono);
 	}
 

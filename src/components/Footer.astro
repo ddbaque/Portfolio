@@ -16,14 +16,14 @@ const {
 
 <footer>
 	<div class="footer-inner">
-		<div class="status" aria-label={t.footer.statusLabel}>
+		<div class="status" aria-hidden="true">
 			<span class="status-value">NORMAL</span>
-			<span class="status-path" aria-hidden="true">{statusPath}</span>
-			{detail && <span class="status-detail" aria-hidden="true">{detail}</span>}
+			<span class="status-path">{statusPath}</span>
+			{detail && <span class="status-detail">{detail}</span>}
 		</div>
 		<nav aria-label={t.footer.navigationLabel}>
-			<a href="https://github.com/ddbaque" target="_blank" rel="noopener noreferrer">github</a>
-			<a href="https://www.linkedin.com/in/ddbaque/" target="_blank" rel="noopener noreferrer">
+			<a href="https://github.com/ddbaque" rel="me">github</a>
+			<a href="https://www.linkedin.com/in/ddbaque/" rel="me">
 				linkedin
 			</a>
 			<a href="mailto:baquedavid0@gmail.com">{t.footer.email}</a>
@@ -41,8 +41,9 @@ const {
 
 	.footer-inner {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		min-height: 34px;
+		min-height: var(--touch-target);
 		border-top: 1px solid var(--line);
 		background: var(--bg-elev);
 		font-family: var(--font-mono);
@@ -67,7 +68,7 @@ const {
 	nav a {
 		display: inline-flex;
 		align-items: center;
-		min-height: 34px;
+		min-height: var(--touch-target);
 		padding-inline: var(--s-12);
 	}
 
@@ -89,6 +90,7 @@ const {
 	}
 
 	nav {
+		flex-wrap: wrap;
 		margin-left: auto;
 	}
 

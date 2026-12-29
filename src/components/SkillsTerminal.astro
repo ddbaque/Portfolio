@@ -4,9 +4,10 @@ import Terminal from './Terminal.astro';
 
 interface Props {
 	items: SkillGroup[];
+	label: string;
 }
 
-const { items } = Astro.props;
+const { items, label } = Astro.props;
 const debian = `       _,met$$$$$gg.
     ,g$$$$$$$$$$$$$$$P.
   ,g$$P"     """Y$$.".
@@ -26,7 +27,7 @@ const debian = `       _,met$$$$$gg.
               \`"""`;
 ---
 
-<Terminal ariaLabel="Perfil técnico y tecnologías">
+<Terminal ariaLabel={label}>
 	<div class="skills-content">
 		<div class="ascii" aria-hidden="true">
 			<pre>{debian}</pre>
@@ -70,7 +71,7 @@ const debian = `       _,met$$$$$gg.
 		padding: 0;
 		border: 0;
 		background: transparent;
-		color: var(--accent-deep);
+		color: var(--accent-dim);
 		font-family: var(--font-mono);
 		font-size: 9px;
 		line-height: 1.15;
@@ -81,7 +82,7 @@ const debian = `       _,met$$$$$gg.
 		min-width: 0;
 		padding: var(--s-18) var(--s-26);
 		font-family: var(--font-mono);
-		font-size: 12.5px;
+		font-size: var(--text-code);
 		line-height: 1.5;
 	}
 
@@ -103,7 +104,7 @@ const debian = `       _,met$$$$$gg.
 
 	dl div {
 		display: grid;
-		grid-template-columns: 130px minmax(0, 1fr);
+		grid-template-columns: 9rem minmax(0, 1fr);
 		gap: var(--s-16);
 	}
 

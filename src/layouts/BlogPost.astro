@@ -5,83 +5,174 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import { person, shareImageSize, website } from '../data/site';
 import { ui } from '../i18n/ui';
+import { getSpanishBlogPath } from '../i18n/utils';
 
-type Props = CollectionEntry<'blog'>['data'];
+interface Props {
+	post: CollectionEntry<'blog'>;
+	otherPosts: CollectionEntry<'blog'>[];
+}
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { post, otherPosts } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt } = post.data;
+const words = post.body?.trim().split(/\s+/).length ?? 0;
+const readingMinutes = Math.max(1, Math.round(words / 200));
+const url = new URL(getSpanishBlogPath(post.id), Astro.site).href;
+const image = { src: `/og/blog/${post.id}.png`, ...shareImageSize, alt: title };
+const schema = [
+	person,
+	website,
+	{
+		'@type': 'BlogPosting',
+		'@id': `${url}#article`,
+		headline: title,
+		description,
+		image: new URL(image.src, Astro.site).href,
+		datePublished: pubDate.toISOString(),
+		dateModified: (updatedDate ?? pubDate).toISOString(),
+		inLanguage: 'es',
+		mainEntityOfPage: url,
+		author: person,
+		publisher: { '@id': person['@id'] },
+	},
+	{
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', Astro.site).href },
+			{ '@type': 'ListItem', position: 2, name: 'Blog', item: new URL(getSpanishBlogPath(), Astro.site).href },
+			{ '@type': 'ListItem', position: 3, name: title },
+		],
+	},
+];
 ---
 
+<!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={title} description={description} locale="es" image={heroImage} showRss />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0 auto;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: var(--radius);
-				box-shadow: var(--shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: var(--fg-prose);
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: var(--fg-faint);
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
+		<BaseHead
+			title={`${title} | David Baque`}
+			{description}
+			locale="es"
+			{image}
+			article={{ published: pubDate, modified: updatedDate }}
+			{schema}
+			showRss
+		/>
 	</head>
-
 	<body>
 		<Header />
-		<main>
+		<main id="contenido" tabindex="-1">
+			<nav class="breadcrumbs" aria-label="Migas de pan">
+				<ol role="list">
+					<li><a href="/">Inicio</a></li>
+					<li><a href={getSpanishBlogPath()}>Blog</a></li>
+				</ol>
+			</nav>
 			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
+				<header>
+					<h1>{title}</h1>
+					<p class="byline">
+						Por <a href="/" rel="author">David Baque</a>, <FormattedDate date={pubDate} locale="es" />.{' '}
+						{updatedDate && <>{ui.es.blog.lastUpdated} <FormattedDate date={updatedDate} locale="es" />.{' '}</>}
+						{readingMinutes} {readingMinutes === 1 ? 'minuto' : 'minutos'} de lectura.
+					</p>
+				</header>
+				{heroImage && <Image class="hero-image" width={1020} src={heroImage} alt={heroAlt} loading="eager" />}
 				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} locale="es" />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										{ui.es.blog.lastUpdated} <FormattedDate date={updatedDate} locale="es" />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
 					<slot />
 				</div>
 			</article>
+			<aside aria-labelledby="author-title">
+				<h2 id="author-title">Sobre el autor</h2>
+				<p>
+					David Baque es ingeniero de software backend. Trabaja con Go y TypeScript en microservicios y sistemas
+					distribuidos.
+				</p>
+				<p>
+					<a href="/#experiencia">Ver su experiencia</a> o{' '}
+					<a href="mailto:baquedavid0@gmail.com">escribirle un correo</a>.
+				</p>
+			</aside>
+			{
+				otherPosts.length > 0 && (
+					<section aria-labelledby="more-title">
+						<h2 id="more-title">Seguir leyendo</h2>
+						<PostList posts={otherPosts} headingLevel="h3" />
+					</section>
+				)
+			}
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		width: 720px;
+		max-width: 100%;
+		padding: var(--s-48) var(--s-16);
+	}
+
+	.breadcrumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 0 0 var(--s-22);
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--text-meta);
+	}
+
+	.breadcrumbs li + li::before {
+		margin-inline: var(--s-10);
+		color: var(--fg-faint);
+		content: '/' / '';
+	}
+
+	.breadcrumbs a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--touch-target);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(1.875rem, 6vw, var(--text-post-title));
+		letter-spacing: var(--tracking-post-title);
+		line-height: var(--leading-post-title);
+		text-wrap: balance;
+	}
+
+	.byline {
+		margin: var(--s-22) 0 var(--s-38);
+		color: var(--fg-soft);
+	}
+
+	main a {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.hero-image {
+		display: block;
+		margin-bottom: var(--s-38);
+	}
+
+	aside,
+	section {
+		margin-top: var(--s-56);
+		padding-top: var(--s-32);
+		border-top: 1px solid var(--line-strong);
+	}
+
+	aside h2,
+	section h2 {
+		font-size: var(--text-section);
+	}
+
+	section h2 {
+		margin-bottom: var(--s-26);
+	}
+</style>
