@@ -6,6 +6,7 @@ export const person = {
 	'@type': 'Person',
 	'@id': `${siteUrl}/#person`,
 	name: 'David Baque',
+	jobTitle: 'Tech Lead',
 	url: `${siteUrl}/`,
 	sameAs: ['https://github.com/ddbaque', 'https://www.linkedin.com/in/ddbaque/'],
 };

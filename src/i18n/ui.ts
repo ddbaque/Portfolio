@@ -53,9 +53,9 @@ interface Translations {
 export const ui: Record<Locale, Translations> = {
 	es: {
 		meta: {
-			title: 'David Baque | Ingeniero de software backend',
+			title: 'David Baque | Tech Lead e ingeniero de software',
 			description:
-				'Portfolio de David Baque, ingeniero de software especializado en backend, arquitecturas limpias y microservicios.',
+				'Portfolio de David Baque, Tech Lead en Keonex. Desarrollo de software con Go y TypeScript, coordinación de equipos y producto.',
 		},
 		nav: {
 			experience: 'experiencia',
@@ -82,23 +82,22 @@ export const ui: Record<Locale, Translations> = {
 		blog: {
 			title: 'Blog de desarrollo de software e IA | David Baque',
 			description:
-				'Artículos de David Baque, ingeniero backend, sobre desarrollo de software, arquitectura, Go, TypeScript y cómo la IA está cambiando la profesión.',
+				'Artículos de David Baque, Tech Lead, sobre desarrollo de software, arquitectura, Go, TypeScript y cómo la IA está cambiando la profesión.',
 			lastUpdated: 'Actualizado el',
 		},
 		hero: {
 			name: 'David Baque',
 			introduction: [
-				{ text: 'Tres años desarrollando software, combinando proyectos freelance que siguen en ' },
-				{ text: 'producción', highlight: true },
-				{ text: ' con experiencia profesional construyendo ' },
-				{ text: 'sistemas escalables y distribuidos', highlight: true },
-				{ text: ' en equipos de ingeniería. Me especializo en ' },
-				{ text: 'arquitecturas limpias', highlight: true },
-				{ text: ' y microservicios con ' },
+				{ text: 'Tech Lead en Keonex', highlight: true },
+				{ text: '. Coordino al equipo de desarrollo y sigo construyendo producto, sobre todo con ' },
 				{ text: 'Go', highlight: true },
 				{ text: ' y ' },
 				{ text: 'TypeScript', highlight: true },
-				{ text: ', manteniendo la lógica de negocio desacoplada de los detalles de infraestructura.' },
+				{ text: '. Antes de escribir código, me aseguro de ' },
+				{ text: 'entender qué problema hay que resolver', highlight: true },
+				{ text: '. En el día a día trabajo con ' },
+				{ text: 'varios agentes de IA', highlight: true },
+				{ text: ' en paralelo.' },
 			],
 			deskAlt: 'Mi escritorio de trabajo con dos monitores y teclado mecánico',
 			email: 'correo',
@@ -111,9 +110,9 @@ export const ui: Record<Locale, Translations> = {
 	},
 	en: {
 		meta: {
-			title: 'David Baque | Backend software engineer',
+			title: 'David Baque | Tech Lead and software engineer',
 			description:
-				'David Baque’s portfolio, a software engineer specialising in backend systems, clean architecture and microservices.',
+				'Portfolio of David Baque, Tech Lead at Keonex. Software development with Go and TypeScript, team coordination and product.',
 		},
 		nav: {
 			experience: 'experience',
@@ -145,17 +144,16 @@ export const ui: Record<Locale, Translations> = {
 		hero: {
 			name: 'David Baque',
 			introduction: [
-				{ text: 'Three years building software, combining freelance projects that remain in ' },
-				{ text: 'production', highlight: true },
-				{ text: ' with professional experience building ' },
-				{ text: 'scalable, distributed systems', highlight: true },
-				{ text: ' as part of engineering teams. I specialise in ' },
-				{ text: 'clean architecture', highlight: true },
-				{ text: ' and microservices with ' },
+				{ text: 'Tech Lead at Keonex', highlight: true },
+				{ text: '. I coordinate the development team and keep building product, mostly with ' },
 				{ text: 'Go', highlight: true },
 				{ text: ' and ' },
 				{ text: 'TypeScript', highlight: true },
-				{ text: ', keeping business logic decoupled from infrastructure details.' },
+				{ text: '. Before writing code, I make sure I ' },
+				{ text: 'understand the problem that needs solving', highlight: true },
+				{ text: '. Day to day, I work with ' },
+				{ text: 'several AI agents', highlight: true },
+				{ text: ' in parallel.' },
 			],
 			deskAlt: 'My work desk with two monitors and a mechanical keyboard',
 			email: 'email',
@@ -168,9 +166,9 @@ export const ui: Record<Locale, Translations> = {
 	},
 	ca: {
 		meta: {
-			title: 'David Baque | Enginyer de software backend',
+			title: 'David Baque | Tech Lead i enginyer de software',
 			description:
-				'Portfolio de David Baque, enginyer de software especialitzat en backend, arquitectures netes i microserveis.',
+				'Portfolio de David Baque, Tech Lead a Keonex. Desenvolupament de software amb Go i TypeScript, coordinació d’equips i producte.',
 		},
 		nav: {
 			experience: 'experiència',
@@ -202,17 +200,16 @@ export const ui: Record<Locale, Translations> = {
 		hero: {
 			name: 'David Baque',
 			introduction: [
-				{ text: 'Tres anys desenvolupant programari, combinant projectes freelance que continuen en ' },
-				{ text: 'producció', highlight: true },
-				{ text: ' amb experiència professional construint ' },
-				{ text: 'sistemes escalables i distribuïts', highlight: true },
-				{ text: ' en equips d’enginyeria. M’especialitzo en ' },
-				{ text: 'arquitectures netes', highlight: true },
-				{ text: ' i microserveis amb ' },
+				{ text: 'Tech Lead a Keonex', highlight: true },
+				{ text: '. Coordino l’equip de desenvolupament i continuo construint producte, sobretot amb ' },
 				{ text: 'Go', highlight: true },
 				{ text: ' i ' },
 				{ text: 'TypeScript', highlight: true },
-				{ text: ', mantenint la lògica de negoci desacoblada dels detalls d’infraestructura.' },
+				{ text: '. Abans d’escriure codi, m’asseguro d’' },
+				{ text: 'entendre quin problema cal resoldre', highlight: true },
+				{ text: '. En el dia a dia treballo amb ' },
+				{ text: 'diversos agents d’IA', highlight: true },
+				{ text: ' en paral·lel.' },
 			],
 			deskAlt: 'El meu escriptori de treball amb dos monitors i un teclat mecànic',
 			email: 'correu',

@@ -19,7 +19,7 @@ const loadFont = (weight: 400 | 600) =>
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 	return [
-		{ params: { slug: 'david-baque' }, props: { title: 'David Baque', label: 'Backend · Go · TypeScript' } },
+		{ params: { slug: 'david-baque' }, props: { title: 'David Baque', label: 'Tech Lead · Go · TypeScript' } },
 		...posts.map((post) => ({
 			params: { slug: `blog/${post.id}` },
 			props: { title: post.data.title, label: 'Blog de David Baque' },
