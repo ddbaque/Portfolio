@@ -2,6 +2,7 @@
 title: Nunca fuimos máquinas de escribir código
 description: El tiempo que no teníamos para aprender a vender, comunicar nuestras ideas o aprender idiomas porque estábamos ocupados aprendiendo el nuevo framework de JS, ahora sí lo tenemos.
 pubDate: 2026-12-29
+topics: [profesion, ia]
 ---
 
 Hay que aceptarlo. La programación, el mundo del desarrollo en general, ha muerto. Esa sensación de resolver un problema con tus propias manos ya no volverá.

@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getPosts, getUsedTopics } from '../../../../data/posts';
+import type { TopicId } from '../../../../data/topics';
+import BlogIndex from '../../../../layouts/BlogIndex.astro';
+
+export async function getStaticPaths() {
+	const allPosts = await getPosts();
+	return getUsedTopics(allPosts).map(({ id }) => ({ params: { topic: id }, props: { allPosts, topic: id } }));
+}
+
+interface Props {
+	allPosts: CollectionEntry<'blog'>[];
+	topic: TopicId;
+}
+---
+
+<BlogIndex {...Astro.props} />

@@ -1,0 +1,219 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import FeaturedPost from '../components/FeaturedPost.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import { getUsedTopics } from '../data/posts';
+import { person, website } from '../data/site';
+import { minPostsToIndexTopic, type TopicId, topics } from '../data/topics';
+import { ui } from '../i18n/ui';
+import { getSpanishBlogPath, getTopicPath } from '../i18n/utils';
+
+interface Props {
+	allPosts: CollectionEntry<'blog'>[];
+	/** Shows only the posts about this topic. */
+	topic?: TopicId;
+}
+
+const { allPosts, topic } = Astro.props;
+const posts = topic ? allPosts.filter(({ data }) => data.topics.includes(topic)) : allPosts;
+// The full index highlights the newest post; topic pages are plain filtered lists.
+const [latest, ...olderPosts] = posts;
+const heading = topic ? topics[topic].label : 'Blog';
+const intro = topic
+	? topics[topic].description
+	: 'Escribo sobre desarrollo de software, arquitectura y cómo la IA está cambiando nuestra profesión.';
+const title = topic ? `Artículos sobre ${heading} | David Baque` : ui.es.blog.title;
+const description = topic ? intro : ui.es.blog.description;
+const filters = [
+	{ href: getSpanishBlogPath(), label: 'Todos', count: allPosts.length, current: !topic },
+	...getUsedTopics(allPosts).map(({ id, label, count }) => ({
+		href: getTopicPath(id),
+		label,
+		count,
+		current: id === topic,
+	})),
+];
+const blogUrl = new URL(getSpanishBlogPath(), Astro.site).href;
+const blog = {
+	'@type': 'Blog',
+	'@id': `${blogUrl}#blog`,
+	name: ui.es.blog.title,
+	description: ui.es.blog.description,
+	url: blogUrl,
+	inLanguage: 'es',
+	author: { '@id': person['@id'] },
+};
+const schema = topic
+	? [
+			person,
+			website,
+			blog,
+			{
+				'@type': 'CollectionPage',
+				name: title,
+				description,
+				url: new URL(getTopicPath(topic), Astro.site).href,
+				inLanguage: 'es',
+				isPartOf: { '@id': blog['@id'] },
+			},
+		]
+	: [person, website, blog];
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead
+			{title}
+			{description}
+			locale="es"
+			showRss
+			noindex={topic !== undefined && posts.length < minPostsToIndexTopic}
+			{schema}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main id="contenido" tabindex="-1">
+			<h1>{heading}<span class="cursor" aria-hidden="true"></span></h1>
+			<p class="intro">{intro}</p>
+			{
+				filters.length > 1 && (
+					<nav class="filters" aria-label="Filtrar por tema">
+						<ul role="list">
+							{filters.map(({ href, label, count, current }) => (
+								<li>
+									<a {href} aria-current={current ? 'page' : undefined}>
+										{label}
+										<span class="count">
+											{count}
+											<span class="sr-only">{count === 1 ? 'artículo' : 'artículos'}</span>
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				)
+			}
+			{
+				topic || !latest ? (
+					<PostList {posts} />
+				) : (
+					<>
+						<FeaturedPost post={latest} />
+						{olderPosts.length > 0 && (
+							<section aria-labelledby="older-title">
+								<h2 id="older-title">Más artículos</h2>
+								<PostList posts={olderPosts} headingLevel="h3" />
+							</section>
+						)}
+					</>
+				)
+			}
+			<p class="links">
+				<a href="/">Volver al inicio</a>
+				<a href="/es/blog/rss.xml">Suscribirse por RSS</a>
+			</p>
+		</main>
+		<Footer statusPath={topic ? `~/blog/tema/${topic}` : '~/blog'} detail={posts.length === 1 ? '1 entrada' : `${posts.length} entradas`} />
+	</body>
+</html>
+
+<style>
+	body {
+		display: flex;
+		min-height: 100vh;
+		flex-direction: column;
+	}
+
+	main {
+		flex: 1;
+		width: var(--w-site);
+		max-width: 100%;
+		padding: var(--s-72) var(--pad-x);
+	}
+
+	h1 {
+		font-size: clamp(2.25rem, 5vw, var(--text-display));
+		letter-spacing: var(--tracking-display);
+	}
+
+	.intro {
+		max-width: var(--measure-lede);
+		margin: 0 0 var(--s-32);
+		color: var(--fg-soft);
+		font-size: var(--text-lede);
+	}
+
+	.filters ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-8);
+		margin: 0 0 var(--s-48);
+		padding: 0;
+		list-style: none;
+	}
+
+	.filters a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-8);
+		min-height: var(--touch-target);
+		padding-inline: var(--s-14);
+		border: 1px solid var(--line-strong);
+		color: var(--fg-soft);
+		font-family: var(--font-mono);
+		font-size: var(--text-nav);
+	}
+
+	.filters a:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.filters a[aria-current] {
+		border-color: var(--accent);
+		background: var(--accent);
+		color: var(--bg);
+	}
+
+	.count {
+		font-size: var(--text-meta);
+	}
+
+	section {
+		margin-top: var(--s-56);
+	}
+
+	section h2 {
+		margin-bottom: var(--s-26);
+		padding-bottom: var(--s-16);
+		border-bottom: 1px solid var(--line-strong);
+		color: var(--fg-soft);
+		font-size: var(--text-row-title);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-12) var(--s-32);
+		margin: var(--s-56) 0 0;
+	}
+
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--touch-target);
+		text-decoration: underline;
+	}
+
+	@media (max-width: 720px) {
+		main {
+			padding: var(--s-48) var(--s-16);
+		}
+	}
+</style>

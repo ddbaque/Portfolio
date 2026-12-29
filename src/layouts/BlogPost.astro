@@ -6,7 +6,9 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import PostList from '../components/PostList.astro';
+import TopicLinks from '../components/TopicLinks.astro';
 import { person, shareImageSize, website } from '../data/site';
+import { topics } from '../data/topics';
 import { ui } from '../i18n/ui';
 import { getSpanishBlogPath } from '../i18n/utils';
 
@@ -33,6 +35,7 @@ const schema = [
 		datePublished: pubDate.toISOString(),
 		dateModified: (updatedDate ?? pubDate).toISOString(),
 		inLanguage: 'es',
+		keywords: post.data.topics.map((id) => topics[id].label),
 		mainEntityOfPage: url,
 		author: person,
 		publisher: { '@id': person['@id'] },
@@ -78,6 +81,7 @@ const schema = [
 						{updatedDate && <>{ui.es.blog.lastUpdated} <FormattedDate date={updatedDate} locale="es" />.{' '}</>}
 						{readingMinutes} {readingMinutes === 1 ? 'minuto' : 'minutos'} de lectura.
 					</p>
+					<TopicLinks ids={post.data.topics} />
 				</header>
 				{heroImage && <Image class="hero-image" width={1020} src={heroImage} alt={heroAlt} loading="eager" />}
 				<div class="prose">
@@ -146,8 +150,12 @@ const schema = [
 	}
 
 	.byline {
-		margin: var(--s-22) 0 var(--s-38);
+		margin: var(--s-22) 0 0;
 		color: var(--fg-soft);
+	}
+
+	article header {
+		margin-bottom: var(--s-38);
 	}
 
 	main a {

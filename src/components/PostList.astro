@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
+import TopicLinks from './TopicLinks.astro';
 import { getSpanishBlogPath } from '../i18n/utils';
 
 interface Props {
@@ -23,6 +24,7 @@ const { posts, headingLevel: Heading = 'h2' } = Astro.props;
 						<FormattedDate date={data.pubDate} locale="es" />
 					</p>
 					<p>{data.description}</p>
+					<TopicLinks ids={data.topics} />
 				</article>
 			</li>
 		))

@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import TopicLinks from './TopicLinks.astro';
+import { getSpanishBlogPath } from '../i18n/utils';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { id, data } = Astro.props.post;
+---
+
+<article>
+	<p class="meta">
+		<span class="label">Lo último</span>
+		<FormattedDate date={data.pubDate} locale="es" />
+	</p>
+	<h2><a href={getSpanishBlogPath(id)}>{data.title}</a></h2>
+	<p class="description">{data.description}</p>
+	<TopicLinks ids={data.topics} />
+</article>
+
+<style>
+	article {
+		padding: var(--s-38);
+		border: 1px solid var(--line-strong);
+		border-left: 4px solid var(--accent);
+		background: var(--bg-elev);
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-4) var(--s-16);
+		margin: 0 0 var(--s-16);
+		color: var(--fg-faint);
+		font-family: var(--font-mono);
+		font-size: var(--text-meta);
+	}
+
+	.label {
+		color: var(--accent);
+		font-weight: var(--weight-semibold);
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.625rem, 5vw, var(--text-blog-hero));
+		letter-spacing: var(--tracking-blog-hero);
+		line-height: var(--leading-blog-hero);
+		text-wrap: balance;
+	}
+
+	h2 a {
+		color: var(--fg);
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+	}
+
+	h2 a:hover {
+		color: var(--accent);
+	}
+
+	.description {
+		max-width: var(--measure-lede);
+		margin: var(--s-18) 0 var(--s-22);
+		color: var(--fg-soft);
+		font-size: var(--text-lede);
+	}
+
+	@media (max-width: 720px) {
+		article {
+			padding: var(--s-22) var(--s-18);
+		}
+	}
+</style>

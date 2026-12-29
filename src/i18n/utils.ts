@@ -15,6 +15,10 @@ export function getPortfolioPath(locale: Locale, section?: string): string {
 	return section ? `${basePath}#${section}` : basePath;
 }
 
+export function getTopicPath(topic: string): string {
+	return `/es/blog/tema/${topic}/`;
+}
+
 export function getSpanishBlogPath(slug?: string): string {
 	return slug ? `/es/blog/${slug}/` : '/es/blog/';
 }

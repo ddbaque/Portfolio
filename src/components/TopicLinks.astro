@@ -1,0 +1,50 @@
+---
+import { type TopicId, topics } from '../data/topics';
+import { getTopicPath } from '../i18n/utils';
+
+interface Props {
+	ids: TopicId[];
+}
+
+const { ids } = Astro.props;
+---
+
+{
+	ids.length > 0 && (
+		<ul role="list" aria-label="Temas">
+			{ids.map((id) => (
+				<li>
+					<a href={getTopicPath(id)}>{topics[id].label}</a>
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-8);
+		margin: var(--s-12) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 28px;
+		padding-inline: var(--s-10);
+		border: 1px solid var(--line-strong);
+		color: var(--fg-soft);
+		font-family: var(--font-mono);
+		font-size: var(--text-meta);
+		text-decoration: none;
+	}
+
+	a:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+</style>
