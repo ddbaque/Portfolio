@@ -54,6 +54,8 @@ export const GET: APIRoute<Props> = async ({ props }) => {
 					fontSize: props.title.length > 60 ? 54 : 68,
 					fontWeight: 600,
 					letterSpacing: -2,
+					// Satori measures lines shorter than it draws them; leave room so they never get cut.
+					maxWidth: 900,
 					lineHeight: 1.2,
 				}),
 				text('ddbaque.dev', { color: '#a7aeb4', fontSize: 30 }),
