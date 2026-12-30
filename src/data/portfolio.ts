@@ -10,11 +10,12 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
 				company: 'Keonex',
 				bullets: [
 					'Coordino al equipo de desarrollo de Keonex y FarmaConnect: planifico los tiempos, reparto las tareas y hago seguimiento de las entregas.',
+					'Llevo la IA al trabajo diario de la empresa: conecto agentes con sus herramientas y datos para que se encarguen de tareas reales, con permisos y supervisión.',
 					'Analizo las nuevas funcionalidades con dirección, valoro su viabilidad técnica y propongo cuándo encajarlas.',
 					'Soy el interlocutor técnico con el departamento de IT, distribuidores y otras empresas.',
 					'Priorizo las incidencias que requieren al equipo y asigno su investigación y corrección.',
-					'Definí el flujo de ramas y creé una herramienta que analiza los riesgos de cada versión antes de subirla a producción.',
-					'Sigo desarrollando: lidero y construyo una plataforma interna de operaciones con TypeScript, React y PostgreSQL.',
+					'Sigo desarrollando los servicios que orquestan dispositivos IoT, como las etiquetas electrónicas (ESL).',
+					'Construyo software de gestión a medida que reúne a los departamentos en una sola plataforma.',
 				],
 			},
 			{
@@ -81,6 +82,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
 		],
 		skills: [
 			{ label: 'backend', items: ['Go', 'TypeScript', 'Node.js', 'Express', 'Python', 'MQTT'] },
+			{ label: 'ia', items: ['Agentes', 'MCP', 'Automatización de procesos'] },
 			{ label: 'frontend', items: ['React', 'Astro', 'Tailwind'] },
 			{ label: 'datos', items: ['PostgreSQL', 'TimescaleDB', 'MySQL', 'Redis', 'MongoDB'] },
 			{ label: 'infraestructura', items: ['Docker', 'Portainer', 'GitHub Actions', 'GitLab CI'] },
@@ -97,11 +99,12 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
 				company: 'Keonex',
 				bullets: [
 					'I coordinate the development team at Keonex and FarmaConnect: I plan timelines, assign tasks and follow up on deliveries.',
+					'I bring AI into the company’s daily work: I connect agents to its tools and data so they can take on real tasks, with permissions and oversight.',
 					'I review new features with management, assess their technical feasibility and propose when to schedule them.',
 					'I am the technical point of contact for the IT department, distributors and other companies.',
 					'I prioritise the incidents that need the team and assign their investigation and fix.',
-					'I defined the branching workflow and built a tool that analyses the risks of each release before it goes to production.',
-					'I still write code: I lead and build an internal operations platform with TypeScript, React and PostgreSQL.',
+					'I keep developing the services that orchestrate IoT devices, such as electronic shelf labels (ESL).',
+					'I build custom management software that brings every department together on a single platform.',
 				],
 			},
 			{
@@ -168,6 +171,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
 		],
 		skills: [
 			{ label: 'backend', items: ['Go', 'TypeScript', 'Node.js', 'Express', 'Python', 'MQTT'] },
+			{ label: 'ai', items: ['Agents', 'MCP', 'Process automation'] },
 			{ label: 'frontend', items: ['React', 'Astro', 'Tailwind'] },
 			{ label: 'data', items: ['PostgreSQL', 'TimescaleDB', 'MySQL', 'Redis', 'MongoDB'] },
 			{ label: 'infrastructure', items: ['Docker', 'Portainer', 'GitHub Actions', 'GitLab CI'] },
@@ -184,11 +188,12 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
 				company: 'Keonex',
 				bullets: [
 					'Coordino l’equip de desenvolupament de Keonex i FarmaConnect: planifico els terminis, reparteixo les tasques i faig el seguiment dels lliuraments.',
+					'Porto la IA a la feina diària de l’empresa: connecto agents amb les seves eines i dades perquè s’encarreguin de tasques reals, amb permisos i supervisió.',
 					'Analitzo les noves funcionalitats amb direcció, en valoro la viabilitat tècnica i proposo quan encaixar-les.',
 					'Soc l’interlocutor tècnic amb el departament d’IT, distribuïdors i altres empreses.',
 					'Prioritzo les incidències que requereixen l’equip i n’assigno la investigació i la correcció.',
-					'Vaig definir el flux de branques i vaig crear una eina que analitza els riscos de cada versió abans de pujar-la a producció.',
-					'Continuo desenvolupant: lidero i construeixo una plataforma interna d’operacions amb TypeScript, React i PostgreSQL.',
+					'Continuo desenvolupant els serveis que orquestren dispositius IoT, com les etiquetes electròniques (ESL).',
+					'Construeixo software de gestió a mida que reuneix els departaments en una sola plataforma.',
 				],
 			},
 			{
@@ -255,6 +260,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
 		],
 		skills: [
 			{ label: 'backend', items: ['Go', 'TypeScript', 'Node.js', 'Express', 'Python', 'MQTT'] },
+			{ label: 'ia', items: ['Agents', 'MCP', 'Automatització de processos'] },
 			{ label: 'frontend', items: ['React', 'Astro', 'Tailwind'] },
 			{ label: 'dades', items: ['PostgreSQL', 'TimescaleDB', 'MySQL', 'Redis', 'MongoDB'] },
 			{ label: 'infraestructura', items: ['Docker', 'Portainer', 'GitHub Actions', 'GitLab CI'] },

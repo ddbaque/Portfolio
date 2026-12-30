@@ -3,6 +3,8 @@ import type { Locale } from './config';
 interface TextSegment {
 	text: string;
 	highlight?: boolean;
+	/** External page, opened in a new tab. */
+	href?: string;
 }
 
 interface Translations {
@@ -27,6 +29,7 @@ interface Translations {
 		goToPortfolio: string;
 		languageSelector: string;
 		skipToContent: string;
+		opensInNewTab: string;
 		darkTheme: string;
 		technologies: string;
 		skillsProfile: string;
@@ -74,6 +77,7 @@ export const ui: Record<Locale, Translations> = {
 			goToPortfolio: 'Ir al portfolio',
 			languageSelector: 'Selector de idioma',
 			skipToContent: 'Saltar al contenido',
+			opensInNewTab: 'se abre en una pestaña nueva',
 			darkTheme: 'Tema oscuro',
 			technologies: 'Tecnologías utilizadas',
 			skillsProfile: 'Perfil técnico y tecnologías',
@@ -88,16 +92,17 @@ export const ui: Record<Locale, Translations> = {
 		hero: {
 			name: 'David Baque',
 			introduction: [
-				{ text: 'Tech Lead en Keonex', highlight: true },
+				{ text: 'Tech Lead en ', highlight: true },
+				{ text: 'Keonex', highlight: true, href: 'https://keonex.com/es' },
 				{ text: '. Coordino al equipo de desarrollo y sigo construyendo producto, sobre todo con ' },
 				{ text: 'Go', highlight: true },
 				{ text: ' y ' },
 				{ text: 'TypeScript', highlight: true },
 				{ text: '. Antes de escribir código, me aseguro de ' },
 				{ text: 'entender qué problema hay que resolver', highlight: true },
-				{ text: '. En el día a día trabajo con ' },
-				{ text: 'varios agentes de IA', highlight: true },
-				{ text: ' en paralelo.' },
+				{ text: '. ' },
+				{ text: 'Integro agentes de IA en los procesos de la empresa', highlight: true },
+				{ text: ' y trabajo con ellos a diario.' },
 			],
 			deskAlt: 'Mi escritorio de trabajo con dos monitores y teclado mecánico',
 			email: 'correo',
@@ -131,6 +136,7 @@ export const ui: Record<Locale, Translations> = {
 			goToPortfolio: 'Go to portfolio',
 			languageSelector: 'Language selector',
 			skipToContent: 'Skip to content',
+			opensInNewTab: 'opens in a new tab',
 			darkTheme: 'Dark theme',
 			technologies: 'Technologies used',
 			skillsProfile: 'Technical profile and technologies',
@@ -144,16 +150,17 @@ export const ui: Record<Locale, Translations> = {
 		hero: {
 			name: 'David Baque',
 			introduction: [
-				{ text: 'Tech Lead at Keonex', highlight: true },
+				{ text: 'Tech Lead at ', highlight: true },
+				{ text: 'Keonex', highlight: true, href: 'https://keonex.com/es' },
 				{ text: '. I coordinate the development team and keep building product, mostly with ' },
 				{ text: 'Go', highlight: true },
 				{ text: ' and ' },
 				{ text: 'TypeScript', highlight: true },
 				{ text: '. Before writing code, I make sure I ' },
 				{ text: 'understand the problem that needs solving', highlight: true },
-				{ text: '. Day to day, I work with ' },
-				{ text: 'several AI agents', highlight: true },
-				{ text: ' in parallel.' },
+				{ text: '. ' },
+				{ text: 'I integrate AI agents into the company’s processes', highlight: true },
+				{ text: ' and work with them every day.' },
 			],
 			deskAlt: 'My work desk with two monitors and a mechanical keyboard',
 			email: 'email',
@@ -187,6 +194,7 @@ export const ui: Record<Locale, Translations> = {
 			goToPortfolio: 'Anar al portfolio',
 			languageSelector: "Selector d'idioma",
 			skipToContent: 'Salta al contingut',
+			opensInNewTab: 's’obre en una pestanya nova',
 			darkTheme: 'Tema fosc',
 			technologies: 'Tecnologies utilitzades',
 			skillsProfile: 'Perfil tècnic i tecnologies',
@@ -200,16 +208,17 @@ export const ui: Record<Locale, Translations> = {
 		hero: {
 			name: 'David Baque',
 			introduction: [
-				{ text: 'Tech Lead a Keonex', highlight: true },
+				{ text: 'Tech Lead a ', highlight: true },
+				{ text: 'Keonex', highlight: true, href: 'https://keonex.com/es' },
 				{ text: '. Coordino l’equip de desenvolupament i continuo construint producte, sobretot amb ' },
 				{ text: 'Go', highlight: true },
 				{ text: ' i ' },
 				{ text: 'TypeScript', highlight: true },
 				{ text: '. Abans d’escriure codi, m’asseguro d’' },
 				{ text: 'entendre quin problema cal resoldre', highlight: true },
-				{ text: '. En el dia a dia treballo amb ' },
-				{ text: 'diversos agents d’IA', highlight: true },
-				{ text: ' en paral·lel.' },
+				{ text: '. ' },
+				{ text: 'Integro agents d’IA en els processos de l’empresa', highlight: true },
+				{ text: ' i hi treballo cada dia.' },
 			],
 			deskAlt: 'El meu escriptori de treball amb dos monitors i un teclat mecànic',
 			email: 'correu',

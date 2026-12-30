@@ -20,9 +20,14 @@ const t = useTranslations(locale);
 
 		<p class="introduction">
 			{
-				t.hero.introduction.map((segment) =>
-					segment.highlight ? <strong>{segment.text}</strong> : segment.text,
-				)
+				t.hero.introduction.map(({ text, highlight, href }) => {
+					if (href) {
+						return (
+							<strong><a {href} target="_blank" rel="noopener">{text}<span class="sr-only"> ({t.a11y.opensInNewTab})</span></a></strong>
+						);
+					}
+					return highlight ? <strong>{text}</strong> : text;
+				})
 			}
 		</p>
 
@@ -80,6 +85,11 @@ const t = useTranslations(locale);
 	.introduction strong {
 		color: var(--accent);
 		font-weight: var(--weight-semibold);
+	}
+
+	.introduction a {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.actions {
